@@ -1,0 +1,15 @@
+{
+  "top": "fft32",
+  "is_baseline": true,
+  "island": "baseline",
+  "arch_family": "4-BF In-Place FF Regfile + Microcode ROM (V6.2)",
+  "io_mode": "8x_parallel_ap_memory",
+  "clock_target_ns": 10.0,
+  "known_hls_cycles": 48,
+  "known_cosim_cycles": 42,
+  "known_cosim_interval": 43,
+  "known_hls_est_clk_ns": 9.124,
+  "known_sparsemux": 64,
+  "known_sqnr_db": 91.30,
+  "hypothesis": "Read-only Baseline V6.2 post-route silicon calibration on xc7a35t-cpg236-1"
+}

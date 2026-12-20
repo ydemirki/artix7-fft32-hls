@@ -1,0 +1,99 @@
+{
+  "exp_id": "exp_05_dif4x8_diag_q15",
+  "timestamp": "2026-12-20 22:40:13",
+  "commit": "f08b407",
+  "meta": {
+    "top": "fft32",
+    "is_baseline": false,
+    "island": "island_a_speed",
+    "arch_family": "DIF Radix-4x8 Single-Loop Diagonal-WB (ap_int<22>, Q1.15 4-Mult DSP MACC)",
+    "io_mode": "8x_parallel_ap_memory",
+    "clock_target_ns": 4.3,
+    "parent_exp": "exp_01_pease_speed",
+    "hypothesis": "Single fused II=1 loop (t=0..10) + conflict-free diagonal writeback shift queues (2 sparsemux vs 28) + Q1.15 4-mult DSP48E1 MACC cascades (96.11 dB SQNR, 30 DSP) + Reflexion #1 registering Stage-3a v1/v3 subtractions (latency=1) before W8 DSP48E1 pre-adders to break the CARRY4=10 path (5.048 ns) and close WNS>=0 at 4.3ns for sub-100ns true latency."
+  },
+  "target_clk_ns": 4.3,
+  "numerical": {
+    "pass": true,
+    "output_scale_factor": 1.0,
+    "sqnr_1000_db": 96.1112,
+    "sqnr_core_db": 96.7344,
+    "max_abs_err_lsb": 15.3691,
+    "max_extrema_err_lsb": 15.3691,
+    "rms_err_lsb": 1.6772,
+    "extrema_overflow_count": 0,
+    "total_frames_tested": 1033
+  },
+  "hls": {
+    "hls_ok": true,
+    "hls_est_clk_ns": 4.997,
+    "hls_target_clk_ns": 4.3,
+    "hls_cycles_best": 26,
+    "hls_cycles_worst": 26,
+    "hls_interval": 11,
+    "hls_lut": 11026,
+    "hls_ff": 10270,
+    "hls_dsp": 30,
+    "hls_bram_18k": 0,
+    "sparsemux_count": 2
+  },
+  "cosim": {
+    "cosim_pass": true,
+    "cosim_cycles_min": 24,
+    "cosim_cycles_max": 24,
+    "cosim_interval_min": 11,
+    "cosim_interval_max": 11,
+    "cosim_total_cycles": 11376
+  },
+  "vivado_postroute": {
+    "vivado_ok": false,
+    "wns_ns": null,
+    "t_clk_achieved_ns": null,
+    "fmax_mhz": null,
+    "timing_met": false,
+    "lut_total": 4560,
+    "lut_logic": 4456,
+    "lut_ram": 104,
+    "ff": 7176,
+    "f7_muxes": 0,
+    "f8_muxes": 0,
+    "dsp48e1": 30,
+    "ramb36": 0,
+    "ramb18": 0,
+    "bram_18k_equiv": 0,
+    "top_critical_paths": [
+      {
+        "slack_ns": -0.288,
+        "source": "add_ln74_4_reg_9778_reg[1]/C",
+        "destination": "sub_20s_20s_20_2_1_U8/sum_s1_reg[9]/D",
+        "data_path_ns": 4.566,
+        "logic_ns": 3.054,
+        "route_ns": 1.512,
+        "route_pct": 33.109,
+        "logic_levels": "10 (CARRY4=8 LUT2=2)"
+      },
+      {
+        "slack_ns": -0.269,
+        "source": "add_ln74_6_reg_9793_reg[1]/C",
+        "destination": "sub_20s_20s_20_2_1_U6/sum_s1_reg[9]/D",
+        "data_path_ns": 4.594,
+        "logic_ns": 3.023,
+        "route_ns": 1.571,
+        "route_pct": 34.204,
+        "logic_levels": "9 (CARRY4=8 LUT2=1)"
+      },
+      {
+        "slack_ns": -0.244,
+        "source": "trunc_ln76_4_reg_10038_reg[1]/C",
+        "destination": "add_ln314_reg_10094_reg[20]/D",
+        "data_path_ns": 4.522,
+        "logic_ns": 2.944,
+        "route_ns": 1.578,
+        "route_pct": 34.903,
+        "logic_levels": "9 (CARRY4=7 LUT2=2)"
+      }
+    ]
+  },
+  "true_latency_ns": null,
+  "status": "VIVADO_FAIL"
+}

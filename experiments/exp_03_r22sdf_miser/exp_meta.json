@@ -1,0 +1,10 @@
+{
+  "top": "fft32",
+  "is_baseline": false,
+  "island": "island_c_r22sdf_miser",
+  "arch_family": "5-Stage Unified R22SDF (Gauss 3-DSP W32 + 2-DSP W8) + Early-Read LUTRAM Bitrev",
+  "io_mode": "1x_axi4_stream",
+  "clock_target_ns": 5.5,
+  "parent_exp": "exp_00_baseline_v62",
+  "hypothesis": "Single-loop lockstep 5-stage R22SDF with Gauss 3-mult W32 (3 DSP), shared pre-adder W8 (2 DSP), RAM_S2P LUTRAM delay/reorder buffers, Q1.15 rounding, and 23-cycle early-read bit-reversal slashes DSP from 16 to 5 and LUT from 5978 to <1500 with 0 sparsemux."
+}

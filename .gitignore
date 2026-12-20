@@ -1,0 +1,33 @@
+# --- Agent & Local-Only Tooling (NEVER committed to GitHub) ---
+.agents/
+AGENTS.md
+pyrightconfig.json
+tools/guard_hook.py
+tools/run_tournament.py
+tools/.immutable.lock
+docs/obsidian/
+
+# --- Vitis HLS / Vivado Build & Local IDE Artifacts ---
+/build
+/export
+**/work/
+**/_ide/
+**/.Xil/
+**/.cache/
+**/compile_commands.json
+**/dfx_runtime.txt
+.vitisWorkspace.json
+
+# --- Transient Logs, Binaries & Python Cache ---
+*.o
+*.d
+*.log
+*.jou
+*.pb
+*.wdb
+*.str
+*.bin
+*.pdi
+*.lock
+__pycache__/
+*.pyc

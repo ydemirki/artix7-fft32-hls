@@ -1,0 +1,75 @@
+{
+  "exp_id": "exp_00_baseline_v62",
+  "timestamp": "2026-12-20 15:29:53",
+  "commit": "uncommitted",
+  "meta": {
+    "top": "fft32",
+    "is_baseline": true,
+    "island": "baseline",
+    "arch_family": "4-BF In-Place FF Regfile + Microcode ROM (V6.2)",
+    "io_mode": "8x_parallel_ap_memory",
+    "clock_target_ns": 10.0,
+    "known_hls_cycles": 48,
+    "known_cosim_cycles": 42,
+    "known_cosim_interval": 43,
+    "known_hls_est_clk_ns": 9.124,
+    "known_sparsemux": 64,
+    "known_sqnr_db": 91.3,
+    "hypothesis": "Read-only Baseline V6.2 post-route silicon calibration on xc7a35t-cpg236-1"
+  },
+  "target_clk_ns": 10.0,
+  "numerical": {},
+  "hls": {},
+  "cosim": {},
+  "vivado_postroute": {
+    "vivado_ok": true,
+    "wns_ns": 0.87,
+    "t_clk_achieved_ns": 9.13,
+    "fmax_mhz": 109.53,
+    "timing_met": true,
+    "lut_total": 5978,
+    "lut_logic": 5973,
+    "lut_ram": 5,
+    "ff": 5698,
+    "f7_muxes": 0,
+    "f8_muxes": 0,
+    "dsp48e1": 16,
+    "ramb36": 0,
+    "ramb18": 0,
+    "bram_18k_equiv": 0,
+    "top_critical_paths": [
+      {
+        "slack_ns": 0.87,
+        "source": "grp_fft32_Pipeline_TICK_LOOP_fu_704/c3_fu_540_reg[4]_rep__8/C",
+        "destination": "grp_fft32_Pipeline_TICK_LOOP_fu_704/regfile_re_31_fu_928_reg[10]/D",
+        "data_path_ns": 9.075,
+        "logic_ns": 0.642,
+        "route_ns": 8.433,
+        "route_pct": 92.926,
+        "logic_levels": "1 (LUT5=1)"
+      },
+      {
+        "slack_ns": 0.95,
+        "source": "grp_fft32_Pipeline_TICK_LOOP_fu_704/c3_fu_540_reg[2]/C",
+        "destination": "grp_fft32_Pipeline_TICK_LOOP_fu_704/mul209_3383_fu_768_reg/A[7]",
+        "data_path_ns": 8.604,
+        "logic_ns": 1.397,
+        "route_ns": 7.207,
+        "route_pct": 83.763,
+        "logic_levels": "4 (LUT2=1 LUT4=1 LUT6=2)"
+      },
+      {
+        "slack_ns": 0.987,
+        "source": "grp_fft32_Pipeline_TICK_LOOP_fu_704/c3_fu_540_reg[2]/C",
+        "destination": "grp_fft32_Pipeline_TICK_LOOP_fu_704/mul209_3383_fu_768_reg/A[3]",
+        "data_path_ns": 8.567,
+        "logic_ns": 1.397,
+        "route_ns": 7.17,
+        "route_pct": 83.693,
+        "logic_levels": "4 (LUT2=1 LUT4=1 LUT6=2)"
+      }
+    ]
+  },
+  "true_latency_ns": 383.46,
+  "status": "BASELINE_POSTROUTE"
+}

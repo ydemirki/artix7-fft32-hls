@@ -1,0 +1,99 @@
+{
+  "exp_id": "exp_03_r22sdf_miser",
+  "timestamp": "2026-12-20 16:06:42",
+  "commit": "57f43d3",
+  "meta": {
+    "top": "fft32",
+    "is_baseline": false,
+    "island": "island_c_r22sdf_miser",
+    "arch_family": "5-Stage Unified R22SDF (Gauss 3-DSP W32 + 2-DSP W8) + Early-Read LUTRAM Bitrev",
+    "io_mode": "1x_axi4_stream",
+    "clock_target_ns": 5.5,
+    "parent_exp": "exp_00_baseline_v62",
+    "hypothesis": "Single-loop lockstep 5-stage R22SDF with Gauss 3-mult W32 (3 DSP), shared pre-adder W8 (2 DSP), RAM_S2P LUTRAM delay/reorder buffers, Q1.15 rounding, and 23-cycle early-read bit-reversal slashes DSP from 16 to 5 and LUT from 5978 to <1500 with 0 sparsemux."
+  },
+  "target_clk_ns": 5.5,
+  "numerical": {
+    "pass": true,
+    "output_scale_factor": 1.0,
+    "sqnr_1000_db": 96.1603,
+    "sqnr_core_db": 96.8379,
+    "max_abs_err_lsb": 15.3691,
+    "max_extrema_err_lsb": 15.3691,
+    "rms_err_lsb": 1.6678,
+    "extrema_overflow_count": 0,
+    "total_frames_tested": 1033
+  },
+  "hls": {
+    "hls_ok": true,
+    "hls_est_clk_ns": 5.251,
+    "hls_target_clk_ns": 5.5,
+    "hls_cycles_best": 106,
+    "hls_cycles_worst": 106,
+    "hls_interval": 85,
+    "hls_lut": 1987,
+    "hls_ff": 2388,
+    "hls_dsp": 5,
+    "hls_bram_18k": 0,
+    "sparsemux_count": 2
+  },
+  "cosim": {
+    "cosim_pass": true,
+    "cosim_cycles_min": 104,
+    "cosim_cycles_max": 104,
+    "cosim_interval_min": 85,
+    "cosim_interval_max": 85,
+    "cosim_total_cycles": 87824
+  },
+  "vivado_postroute": {
+    "vivado_ok": true,
+    "wns_ns": 0.415,
+    "t_clk_achieved_ns": 5.085,
+    "fmax_mhz": 196.66,
+    "timing_met": true,
+    "lut_total": 961,
+    "lut_logic": 817,
+    "lut_ram": 144,
+    "ff": 1417,
+    "f7_muxes": 0,
+    "f8_muxes": 0,
+    "dsp48e1": 5,
+    "ramb36": 0,
+    "ramb18": 0,
+    "bram_18k_equiv": 0,
+    "top_critical_paths": [
+      {
+        "slack_ns": 0.415,
+        "source": "n0_reg_1676_pp0_iter15_reg_reg[0]/C",
+        "destination": "d4_0_re_fu_196_reg[21]/D",
+        "data_path_ns": 5.063,
+        "logic_ns": 1.92,
+        "route_ns": 3.143,
+        "route_pct": 62.075,
+        "logic_levels": "7 (CARRY4=6 LUT3=1)"
+      },
+      {
+        "slack_ns": 0.444,
+        "source": "icmp_ln118_reg_1373_reg[0]/C",
+        "destination": "y0_re_reg_1456_reg[16]/D",
+        "data_path_ns": 5.034,
+        "logic_ns": 1.695,
+        "route_ns": 3.339,
+        "route_pct": 66.332,
+        "logic_levels": "6 (CARRY4=5 LUT3=1)"
+      },
+      {
+        "slack_ns": 0.447,
+        "source": "icmp_ln118_reg_1373_reg[0]/C",
+        "destination": "y0_re_reg_1456_reg[13]/D",
+        "data_path_ns": 5.031,
+        "logic_ns": 1.692,
+        "route_ns": 3.339,
+        "route_pct": 66.372,
+        "logic_levels": "5 (CARRY4=4 LUT3=1)"
+      }
+    ]
+  },
+  "true_latency_ns": 528.84,
+  "status": "KEEP_PARETO"
+}

@@ -1,0 +1,10 @@
+{
+  "top": "fft32",
+  "is_baseline": false,
+  "island": "island_a_speed",
+  "arch_family": "DIF Radix-4x8 Single-Loop Diagonal-WB (ap_int<22>, Q1.15 4-Mult DSP MACC)",
+  "io_mode": "8x_parallel_ap_memory",
+  "clock_target_ns": 4.3,
+  "parent_exp": "exp_01_pease_speed",
+  "hypothesis": "Single fused II=1 loop (t=0..10) + conflict-free diagonal writeback shift queues (2 sparsemux vs 28) + Q1.15 4-mult DSP48E1 MACC cascades (96.11 dB SQNR, 30 DSP) + Reflexion #1 registering Stage-3a v1/v3 subtractions (latency=1) before W8 DSP48E1 pre-adders to break the CARRY4=10 path (5.048 ns) and close WNS>=0 at 4.3ns for sub-100ns true latency."
+}

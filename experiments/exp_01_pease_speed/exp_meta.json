@@ -1,0 +1,10 @@
+{
+  "top": "fft32",
+  "is_baseline": false,
+  "island": "island_a_speed",
+  "arch_family": "DIF Radix-4x8 Static-Wire 8-Lane Pipeline (ap_int<22>, Q1.14 Round)",
+  "io_mode": "8x_parallel_ap_memory",
+  "clock_target_ns": 5.4,
+  "parent_exp": "exp_00_baseline_v62",
+  "hypothesis": "Replace V6.2 dynamic crossbar + 64 sparsemux + 8 stall bubbles + /16384 truncation with a 100% static-wire DIF 4x8 8-lane pipeline using ap_int<22> datapath, DSP48E1 4-mult MACC with +8192 rounding, and 6.0ns clock target to cut True Latency from 383.46ns to <150ns and LUTs from 5978 to <3500."
+}

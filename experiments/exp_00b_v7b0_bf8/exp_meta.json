@@ -1,0 +1,9 @@
+{
+  "top": "bf8_dual4",
+  "is_baseline": true,
+  "island": "subblock_ref",
+  "arch_family": "8-pt / Dual-4-pt Shared Subblock (V7_B0)",
+  "io_mode": "8x_parallel_ap_none",
+  "clock_target_ns": 10.0,
+  "hypothesis": "Archived V7_B0 8-point / dual-4-point sub-butterfly prototype (5006 LUT, 0 DSP in HLS)"
+}

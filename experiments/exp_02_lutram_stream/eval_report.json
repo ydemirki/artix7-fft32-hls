@@ -1,0 +1,99 @@
+{
+  "exp_id": "exp_02_lutram_stream",
+  "timestamp": "2026-12-20 16:11:25",
+  "commit": "57f43d3",
+  "meta": {
+    "top": "fft32_stream",
+    "is_baseline": false,
+    "island": "island_b_lutram_stream",
+    "arch_family": "Mixed-Radix 4x8 4-Stage DATAFLOW + Packed RAM_S2P LUTRAM (5-DSP)",
+    "io_mode": "1x_axi4_stream_ii32",
+    "clock_target_ns": 8.0,
+    "parent_exp": "exp_00_baseline_v62",
+    "hypothesis": "4-stage DATAFLOW (Load -> 3-DSP Pass1_DFT4 -> 2-DSP Pass2_DFT8 -> Unload) with bit-packed RAM_S2P LUTRAM PIPOs and Q1.15 Gauss DSP48E1 achieves gapless II_block=32 (1 sample/clk), <2500 Post-Route LUTs, only 5 DSP48E1, WNS>=0 at 8ns, and >95 dB SQNR."
+  },
+  "target_clk_ns": 8.0,
+  "numerical": {
+    "pass": true,
+    "output_scale_factor": 1.0,
+    "sqnr_1000_db": 96.1112,
+    "sqnr_core_db": 96.7344,
+    "max_abs_err_lsb": 15.3691,
+    "max_extrema_err_lsb": 15.3691,
+    "rms_err_lsb": 1.6754,
+    "extrema_overflow_count": 0,
+    "total_frames_tested": 1033
+  },
+  "hls": {
+    "hls_ok": true,
+    "hls_est_clk_ns": 5.791,
+    "hls_target_clk_ns": 8.0,
+    "hls_cycles_best": 152,
+    "hls_cycles_worst": 152,
+    "hls_interval": 32,
+    "hls_lut": 2913,
+    "hls_ff": 3506,
+    "hls_dsp": 5,
+    "hls_bram_18k": 0,
+    "sparsemux_count": 4
+  },
+  "cosim": {
+    "cosim_pass": true,
+    "cosim_cycles_min": 144,
+    "cosim_cycles_max": 145,
+    "cosim_interval_min": 32,
+    "cosim_interval_max": 33,
+    "cosim_total_cycles": 34200
+  },
+  "vivado_postroute": {
+    "vivado_ok": true,
+    "wns_ns": 1.273,
+    "t_clk_achieved_ns": 6.727,
+    "fmax_mhz": 148.65,
+    "timing_met": true,
+    "lut_total": 2460,
+    "lut_logic": 2001,
+    "lut_ram": 459,
+    "ff": 2341,
+    "f7_muxes": 44,
+    "f8_muxes": 0,
+    "dsp48e1": 5,
+    "ramb36": 0,
+    "ramb18": 0,
+    "bram_18k_equiv": 0,
+    "top_critical_paths": [
+      {
+        "slack_ns": 1.273,
+        "source": "p_anonymous_namespace_Pass2_DFT8_U0/dr_reg_1302_reg[1]/C",
+        "destination": "p_anonymous_namespace_Pass2_DFT8_U0/mac_muladd_22s_15ns_15ns_36_4_1_U28/fft32_stream_mac_muladd_22s_15ns_15ns_36_4_1_DSP48_0_U/p_reg_reg/A[28]",
+        "data_path_ns": 6.073,
+        "logic_ns": 3.19,
+        "route_ns": 2.883,
+        "route_pct": 47.47,
+        "logic_levels": "10 (CARRY4=7 LUT1=1 LUT2=1 LUT3=1)"
+      },
+      {
+        "slack_ns": 1.322,
+        "source": "p_anonymous_namespace_Pass2_DFT8_U0/dr_reg_1302_reg[1]/C",
+        "destination": "p_anonymous_namespace_Pass2_DFT8_U0/mac_muladd_22s_15ns_15ns_36_4_1_U28/fft32_stream_mac_muladd_22s_15ns_15ns_36_4_1_DSP48_0_U/p_reg_reg/A[22]",
+        "data_path_ns": 6.024,
+        "logic_ns": 3.19,
+        "route_ns": 2.834,
+        "route_pct": 47.041,
+        "logic_levels": "10 (CARRY4=7 LUT1=1 LUT2=1 LUT3=1)"
+      },
+      {
+        "slack_ns": 1.324,
+        "source": "p_anonymous_namespace_Pass2_DFT8_U0/dr_reg_1302_reg[1]/C",
+        "destination": "p_anonymous_namespace_Pass2_DFT8_U0/mac_muladd_22s_15ns_15ns_36_4_1_U28/fft32_stream_mac_muladd_22s_15ns_15ns_36_4_1_DSP48_0_U/p_reg_reg/A[29]",
+        "data_path_ns": 6.022,
+        "logic_ns": 3.19,
+        "route_ns": 2.832,
+        "route_pct": 47.025,
+        "logic_levels": "10 (CARRY4=7 LUT1=1 LUT2=1 LUT3=1)"
+      }
+    ]
+  },
+  "true_latency_ns": 975.415,
+  "status": "KEEP_PARETO"
+}

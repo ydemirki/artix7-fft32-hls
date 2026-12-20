@@ -1,0 +1,10 @@
+{
+  "top": "fft32_stream",
+  "is_baseline": false,
+  "island": "island_b_lutram_stream",
+  "arch_family": "Mixed-Radix 4x8 4-Stage DATAFLOW + Packed RAM_S2P LUTRAM (5-DSP)",
+  "io_mode": "1x_axi4_stream_ii32",
+  "clock_target_ns": 8.0,
+  "parent_exp": "exp_00_baseline_v62",
+  "hypothesis": "4-stage DATAFLOW (Load -> 3-DSP Pass1_DFT4 -> 2-DSP Pass2_DFT8 -> Unload) with bit-packed RAM_S2P LUTRAM PIPOs and Q1.15 Gauss DSP48E1 achieves gapless II_block=32 (1 sample/clk), <2500 Post-Route LUTs, only 5 DSP48E1, WNS>=0 at 8ns, and >95 dB SQNR."
+}
