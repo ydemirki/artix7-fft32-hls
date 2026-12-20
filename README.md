@@ -29,6 +29,34 @@ All architectures accept natural-order **16-bit signed complex (`Re16, Im16`)** 
 
 ---
 
+## MATLAB R2025b Numerical Verification & Visual Analysis
+
+Every hardware design is verified bit-for-bit against MATLAB R2025b fixed-point models and IEEE-754 double-precision `fft()` across **1,033 test frames**:
+- **33 Core Test Scenarios:** Unit/shifted/complex impulses, positive/negative DC, bin-centered tones, off-bin rectangular & Hann spectral leakage, multi-tone dynamic range (`0 dBFS` + `-42 dB`), worst-case phase-aligned `[-32768, +32767]` bit-growth extrema, and 16 back-to-back streaming frames.
+- **1,000 White-Noise Frames:** Deterministic LCG full-scale complex noise for statistical SQNR (`dB`) and RMS error evaluation.
+
+### 1. Post-Route Pareto Frontier & 1,000-Frame SQNR Distribution
+*Left: 1,000-frame white-noise SQNR showing `+4.8 dB` gain from Q1.14 truncation (`91.3 dB`) to Q1.15 round-to-nearest (`96.2 dB`). Right: Vivado 2025.2 Post-Route True Latency (`ns`) vs. Slice LUTs (bubble size = `DSP48E1`).*
+
+![SQNR Distribution and Post-Route Pareto](golden_model/plots/fig3_sqnr_and_pareto.png)
+
+### 2. Stage-by-Stage Worst-Case Bit-Growth Verification (1,033 Frames)
+*Phase-aligned `[-32768, +32767]` complex inputs reach a peak component magnitude of `1,330,779` (`21.34` signed bits). This proves why `21-bit` signed arithmetic overflows while `22-bit` (`ap_int<22>`) is strictly overflow-free and fits inside Artix-7 `DSP48E1` (`25 x 18`) ports.*
+
+![Stage-by-Stage Bit Growth](golden_model/plots/fig2_stage_bitgrowth.png)
+
+### 3. Multi-Tone Dynamic Range Spectrum & Per-Bin Quantization Error
+*Scenario 5 (`0 dBFS @ k=4`, `-42 dB @ k=6`, `-16 dB @ k=21`): weak tone cleanly resolved >50 dB above the quantization noise floor.*
+
+![Multi-Tone Spectrum and Per-Bin Error](golden_model/plots/fig1_spectrum_and_error.png)
+
+### 4. Q1.14 vs. Q1.15 Arithmetic Upgrade (`exp_01` vs. Q1.15 Model)
+*Upgrading twiddles from Q1.14 (`16384`) to Q1.15 (`32768`) with `DSP48E1` C-port rounding improves SQNR by `+2.74 dB` (`93.37 -> 96.11 dB`) and cuts peak error from `20.88` to `15.37 LSB`.*
+
+![Q1.14 vs Q1.15 Comparison](golden_model/plots/fig4_l1_vs_exp01_matlab.png)
+
+---
+
 ## Repository Structure
 
 ```text
