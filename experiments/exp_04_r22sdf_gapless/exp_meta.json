@@ -1,0 +1,10 @@
+{
+  "top": "fft32",
+  "is_baseline": false,
+  "island": "island_c_r22sdf_gapless",
+  "arch_family": "5-Stage Gapless R22SDF (Gauss 3-DSP W32 + 2-DSP W8) + 2-Task DATAFLOW Ping-Pong LUTRAM",
+  "io_mode": "1x_axi4_stream_ii32",
+  "clock_target_ns": 5.5,
+  "parent_exp": "exp_03_r22sdf_miser",
+  "hypothesis": "Upgrade exp_03_r22sdf_miser (II_block=85, 961 LUT, 5 DSP, 5.085ns) to a gapless II_block=32 (1 sample/clk) streaming R22SDF FFT using a 1-cycle alignment register (32-cycle exact SDF pipeline delay), persistent static stage storage, and 2-task DATAFLOW with a 2x32 Ping-Pong RAM_S2P LUTRAM PIPO reorder buffer."
+}

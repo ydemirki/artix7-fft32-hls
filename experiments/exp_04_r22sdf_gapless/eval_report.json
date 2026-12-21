@@ -1,0 +1,99 @@
+{
+  "exp_id": "exp_04_r22sdf_gapless",
+  "timestamp": "2026-12-21 13:52:21",
+  "commit": "4703d7f",
+  "meta": {
+    "top": "fft32",
+    "is_baseline": false,
+    "island": "island_c_r22sdf_gapless",
+    "arch_family": "5-Stage Gapless R22SDF (Gauss 3-DSP W32 + 2-DSP W8) + 2-Task DATAFLOW Ping-Pong LUTRAM",
+    "io_mode": "1x_axi4_stream_ii32",
+    "clock_target_ns": 5.5,
+    "parent_exp": "exp_03_r22sdf_miser",
+    "hypothesis": "Upgrade exp_03_r22sdf_miser (II_block=85, 961 LUT, 5 DSP, 5.085ns) to a gapless II_block=32 (1 sample/clk) streaming R22SDF FFT using a 1-cycle alignment register (32-cycle exact SDF pipeline delay), persistent static stage storage, and 2-task DATAFLOW with a 2x32 Ping-Pong RAM_S2P LUTRAM PIPO reorder buffer."
+  },
+  "target_clk_ns": 5.5,
+  "numerical": {
+    "pass": true,
+    "output_scale_factor": 1.0,
+    "sqnr_1000_db": 96.1603,
+    "sqnr_core_db": 96.8379,
+    "max_abs_err_lsb": 15.3691,
+    "max_extrema_err_lsb": 15.3691,
+    "rms_err_lsb": 1.6678,
+    "extrema_overflow_count": 0,
+    "total_frames_tested": 1033
+  },
+  "hls": {
+    "hls_ok": true,
+    "hls_est_clk_ns": 5.082,
+    "hls_target_clk_ns": 5.5,
+    "hls_cycles_best": 87,
+    "hls_cycles_worst": 88,
+    "hls_interval": 32,
+    "hls_lut": 2327,
+    "hls_ff": 2833,
+    "hls_dsp": 5,
+    "hls_bram_18k": 0,
+    "sparsemux_count": 2
+  },
+  "cosim": {
+    "cosim_pass": true,
+    "cosim_cycles_min": 86,
+    "cosim_cycles_max": 87,
+    "cosim_interval_min": 33,
+    "cosim_interval_max": 33,
+    "cosim_total_cycles": 34175
+  },
+  "vivado_postroute": {
+    "vivado_ok": true,
+    "wns_ns": 0.509,
+    "t_clk_achieved_ns": 4.991,
+    "fmax_mhz": 200.36,
+    "timing_met": true,
+    "lut_total": 1237,
+    "lut_logic": 1081,
+    "lut_ram": 156,
+    "ff": 1943,
+    "f7_muxes": 0,
+    "f8_muxes": 0,
+    "dsp48e1": 5,
+    "ramb36": 0,
+    "ramb18": 0,
+    "bram_18k_equiv": 0,
+    "top_critical_paths": [
+      {
+        "slack_ns": 0.509,
+        "source": "reord_U/empty_n_reg/C",
+        "destination": "reord_U/tptr_reg[0]/D",
+        "data_path_ns": 4.674,
+        "logic_ns": 1.082,
+        "route_ns": 3.592,
+        "route_pct": 76.853,
+        "logic_levels": "3 (LUT2=1 LUT4=1 LUT6=1)"
+      },
+      {
+        "slack_ns": 0.55,
+        "source": "p_anonymous_namespace_R22SDF_Core_32_U0/do_init_reg_264_pp0_iter11_reg_reg[0]/C",
+        "destination": "p_anonymous_namespace_R22SDF_Core_32_U0/d2_in_re_1_reg_1820_reg[16]/D",
+        "data_path_ns": 4.557,
+        "logic_ns": 2.063,
+        "route_ns": 2.494,
+        "route_pct": 54.731,
+        "logic_levels": "7 (CARRY4=5 LUT3=1 LUT4=1)"
+      },
+      {
+        "slack_ns": 0.557,
+        "source": "p_anonymous_namespace_R22SDF_Core_32_U0/i_reg_280_pp0_iter3_reg_reg[3]/C",
+        "destination": "p_anonymous_namespace_R22SDF_Core_32_U0/am_addmul_19s_19s_17s_35_4_1_U3/fft32_am_addmul_19s_19s_17s_35_4_1_DSP48_0_U/p_reg_reg/D[24]",
+        "data_path_ns": 4.268,
+        "logic_ns": 1.79,
+        "route_ns": 2.478,
+        "route_pct": 58.063,
+        "logic_levels": "6 (CARRY4=5 LUT3=1)"
+      }
+    ]
+  },
+  "true_latency_ns": 434.217,
+  "status": "KEEP_PARETO"
+}
