@@ -1,0 +1,10 @@
+{
+  "top": "fft32",
+  "is_baseline": false,
+  "island": "island_a_pease_stream",
+  "arch_family": "4-BF Constant-Geometry Pease DIT (16-DSP) + 3-Stage DATAFLOW Banked LUTRAM",
+  "io_mode": "1x_axi4_stream_ii32",
+  "clock_target_ns": 6.0,
+  "parent_exp": "exp_00_baseline_v62",
+  "hypothesis": "3-stage DATAFLOW (Load_BitRev -> 29-cycle 4-BF Pease DIT -> Unload_Natural) with bijective conflict-free 8x4 RAM_S2P LUTRAM banks, explicit 4-cycle DSP48E1 pipeline (16 DSPs, Q1.15 +16384 C-port rounding), and zero-bubble row-reordered stage overlap achieves gapless II_block=32 (1 sample/clk), WNS>=0 at 6.0ns, >=96 dB SQNR, 0 overflow, and minimal sparsemux."
+}

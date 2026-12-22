@@ -1,0 +1,99 @@
+{
+  "exp_id": "exp_06_4bf_pease_stream",
+  "timestamp": "2026-12-22 19:47:00",
+  "commit": "3812e76",
+  "meta": {
+    "top": "fft32",
+    "is_baseline": false,
+    "island": "island_a_pease_stream",
+    "arch_family": "4-BF Constant-Geometry Pease DIT (16-DSP) + 3-Stage DATAFLOW Banked LUTRAM",
+    "io_mode": "1x_axi4_stream_ii32",
+    "clock_target_ns": 6.0,
+    "parent_exp": "exp_00_baseline_v62",
+    "hypothesis": "3-stage DATAFLOW (Load_BitRev -> 29-cycle 4-BF Pease DIT -> Unload_Natural) with bijective conflict-free 8x4 RAM_S2P LUTRAM banks, explicit 4-cycle DSP48E1 pipeline (16 DSPs, Q1.15 +16384 C-port rounding), and zero-bubble row-reordered stage overlap achieves gapless II_block=32 (1 sample/clk), WNS>=0 at 6.0ns, >=96 dB SQNR, 0 overflow, and minimal sparsemux."
+  },
+  "target_clk_ns": 6.0,
+  "numerical": {
+    "pass": true,
+    "output_scale_factor": 1.0,
+    "sqnr_1000_db": 96.4073,
+    "sqnr_core_db": 97.5226,
+    "max_abs_err_lsb": 9.0,
+    "max_extrema_err_lsb": 9.0,
+    "rms_err_lsb": 1.621,
+    "extrema_overflow_count": 0,
+    "total_frames_tested": 1033
+  },
+  "hls": {
+    "hls_ok": true,
+    "hls_est_clk_ns": 14.138,
+    "hls_target_clk_ns": 6.0,
+    "hls_cycles_best": 103,
+    "hls_cycles_worst": 103,
+    "hls_interval": 32,
+    "hls_lut": 2871,
+    "hls_ff": 4713,
+    "hls_dsp": 16,
+    "hls_bram_18k": 0,
+    "sparsemux_count": 25
+  },
+  "cosim": {
+    "cosim_pass": true,
+    "cosim_cycles_min": 98,
+    "cosim_cycles_max": 99,
+    "cosim_interval_min": 32,
+    "cosim_interval_max": 33,
+    "cosim_total_cycles": 34153
+  },
+  "vivado_postroute": {
+    "vivado_ok": false,
+    "wns_ns": null,
+    "t_clk_achieved_ns": null,
+    "fmax_mhz": null,
+    "timing_met": false,
+    "lut_total": 4596,
+    "lut_logic": 3281,
+    "lut_ram": 1315,
+    "ff": 3315,
+    "f7_muxes": 176,
+    "f8_muxes": 0,
+    "dsp48e1": 16,
+    "ramb36": 0,
+    "ramb18": 0,
+    "bram_18k_equiv": 0,
+    "top_critical_paths": [
+      {
+        "slack_ns": -2.484,
+        "source": "p_anonymous_namespace_Core_4BF_Pease_U0/d_im_4_fu_2497_p2/CLK",
+        "destination": "p_anonymous_namespace_Core_4BF_Pease_U0/bufA_6_U/ram_reg_0_3_42_43/RAMB_D1/I",
+        "data_path_ns": 8.172,
+        "logic_ns": 5.036,
+        "route_ns": 3.136,
+        "route_pct": 38.371,
+        "logic_levels": "9 (CARRY4=7 LUT3=1 LUT6=1)"
+      },
+      {
+        "slack_ns": -2.483,
+        "source": "p_anonymous_namespace_Core_4BF_Pease_U0/d_im_4_fu_2497_p2/CLK",
+        "destination": "p_anonymous_namespace_Core_4BF_Pease_U0/bufB_6_U/ram_reg_0_3_42_43/RAMB_D1/I",
+        "data_path_ns": 8.171,
+        "logic_ns": 5.036,
+        "route_ns": 3.135,
+        "route_pct": 38.37,
+        "logic_levels": "9 (CARRY4=7 LUT3=1 LUT6=1)"
+      },
+      {
+        "slack_ns": -2.412,
+        "source": "p_anonymous_namespace_Core_4BF_Pease_U0/d_im_4_fu_2497_p2/CLK",
+        "destination": "p_anonymous_namespace_Core_4BF_Pease_U0/bufA_4_U/ram_reg_0_3_36_41/RAMC_D1/I",
+        "data_path_ns": 8.079,
+        "logic_ns": 4.904,
+        "route_ns": 3.175,
+        "route_pct": 39.302,
+        "logic_levels": "8 (CARRY4=6 LUT3=1 LUT6=1)"
+      }
+    ]
+  },
+  "true_latency_ns": null,
+  "status": "VIVADO_FAIL"
+}
